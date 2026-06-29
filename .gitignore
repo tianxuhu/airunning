@@ -1,0 +1,62 @@
+# Rust
+target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Web
+node_modules/
+web/dist/
+web/.vite/
+
+# Tauri
+crates/tauri-app/gen/
+crates/tauri-app/target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 本地数据 / 模型
+.airunning/
+models/
+*.gguf
+*.bin
+*.safetensors
+logs/
+*.log
+
+# 环境变量
+.env
+.env.local
+
+# 打包临时目录
+dist/
+stage/
+stage-*/
+AppDir/
+*.msi
+*.dmg
+*.deb
+*.AppImage
+*.pkg
+*.exe.bak
+
+# 临时编译产物
+*.tsbuildinfo
+vite.config.d.ts
+vite.config.js

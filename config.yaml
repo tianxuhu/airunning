@@ -1,0 +1,71 @@
+# AIRunning 默认配置
+
+server:
+  # 主进程监听地址（对外暴露的入口）
+  host: 127.0.0.1
+  port: 11434
+  # 跨域白名单（Web 控制台与 Tauri 桌面端需要）
+  cors:
+    - http://localhost:1420   # Tauri dev
+    - http://localhost:5173   # Vite dev
+    - http://localhost:3000
+  # 鉴权：默认关闭；生产环境务必开启并配置强 key
+  auth:
+    enabled: false
+    keys: []                  # [{ name, value, scopes: ["admin|read|write|chat|agent|models|setup|*"] }]
+  tls:
+    enabled: false
+    cert: ""
+    key: ""
+  # 速率限制（v0.8）：per-IP / per-token 令牌桶
+  rate_limit:
+    enabled: true
+    per_ip_capacity: 60          # 匿名突发
+    per_ip_refill_per_sec: 5     # 匿名稳态 rps
+    per_token_capacity: 600      # 已鉴权突发
+    per_token_refill_per_sec: 30 # 已鉴权稳态 rps
+
+runtime:
+  # 默认模型（首次启动时如未下载，将按需拉取）
+  default_model: qwen2.5:0.5b-instruct-q4_K_M
+  # 单模型最大并发
+  max_concurrent_per_model: 4
+  # 模型空闲超时（秒），超时自动卸载
+  model_idle_timeout: 300
+  # 后端选择：auto | llama_cpp | vllm | transformers
+  backend: auto
+  # 卸载到 GPU 的层数（-1 = 全部）
+  gpu_layers: -1
+  # 上下文长度
+  context_length: 4096
+  # v0.9 启动预热：留空表示不预热
+  prewarm_models: []
+  # v0.9 prompt LRU 缓存字节容量：0 = 关闭
+  cache_capacity_bytes: 67108864   # 64 MiB
+
+# Python 推理 sidecar（FastAPI 网关）
+sidecar:
+  enabled: true
+  host: 127.0.0.1
+  port: 11435
+  # 主进程启动时自动拉起 sidecar
+  auto_start: true
+  # Python 解释器路径
+  python_path: python
+  # sidecar 启动超时（秒）
+  start_timeout: 60
+
+storage:
+  models_dir: ~/.airunning/models
+  cache_dir: ~/.airunning/cache
+  log_dir: ~/.airunning/logs
+  db_path: ~/.airunning/airunning.db
+
+# 模型下载镜像
+mirrors:
+  huggingface: https://huggingface.co
+  hf_mirror: https://hf-mirror.com
+  modelscope: https://www.modelscope.cn
+
+# 日志级别：trace | debug | info | warn | error
+log_level: info

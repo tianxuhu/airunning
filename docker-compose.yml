@@ -1,0 +1,33 @@
+# AIRunning 开发环境编排
+# 使用：docker compose -f docker-compose.yml up -d
+
+services:
+  # Python 推理 sidecar（独立运行，便于调试）
+  inference-gateway:
+    build:
+      context: ./python/inference_gateway
+      dockerfile: Dockerfile
+    container_name: airunning-inference
+    ports:
+      - "11435:11435"
+    environment:
+      - AIRUNNING_HOST=0.0.0.0
+      - AIRUNNING_PORT=11435
+      - AIRUNNING_MODELS_DIR=/root/.airunning/models
+      - AIRUNNING_DEFAULT_BACKEND=llama_cpp
+    volumes:
+      - airunning-models:/root/.airunning/models
+      - airunning-cache:/root/.airunning/cache
+    # 启用 NVIDIA GPU
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  airunning-models:
+  airunning-cache:

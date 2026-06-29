@@ -1,0 +1,81 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/cli",
+    "crates/tauri-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+authors = ["AIRunning Team"]
+repository = "https://github.com/airunning/airunning"
+
+[workspace.dependencies]
+# 异步运行时
+tokio = { version = "1.40", features = ["full"] }
+async-trait = "0.1"
+futures = "0.3"
+
+# HTTP
+axum = { version = "0.7", features = ["macros", "http2"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace", "limit", "timeout"] }
+hyper = "1.4"
+
+# 序列化
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# 错误处理
+anyhow = "1.0"
+thiserror = "1.0"
+
+# 日志
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# CLI
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# HTTP 客户端（调用 Python sidecar）
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+
+# 通用
+uuid = { version = "1.10", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+bytes = "1.7"
+dashmap = "6.1"
+parking_lot = "0.12"
+eventsource-stream = "0.2"
+prometheus = "0.13"
+config = { version = "0.14", default-features = false, features = ["yaml", "toml"] }
+async-stream = "0.3"
+
+# 进程管理
+sysinfo = "0.32"
+
+# 安全数学表达式求值（calculator 工具）
+meval = "0.2"
+
+# CLI 工具（which / 系统信息 / Rust 版本）
+which = "6"
+rustc_version_runtime = "0.2"
+
+# 缓存 / 哈希
+sha2 = "0.10"
+hex = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = 1

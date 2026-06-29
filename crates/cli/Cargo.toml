@@ -1,0 +1,29 @@
+[package]
+name = "airunning-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "AIRunning 命令行工具"
+
+[[bin]]
+name = "air"
+path = "src/main.rs"
+
+[dependencies]
+airunning-core = { path = "../core" }
+tokio = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+anyhow = { workspace = true }
+reqwest = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+futures = { workspace = true }
+eventsource-stream = { workspace = true }
+sysinfo = { workspace = true }
+which = { workspace = true }
+rustc_version_runtime = { workspace = true }

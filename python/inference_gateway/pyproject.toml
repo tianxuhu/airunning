@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inference-gateway"
+version = "0.1.0"
+description = "AIRunning 推理网关（Python sidecar）：llama-cpp / vllm / transformers 多后端"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AIRunning Team" }]
+keywords = ["llm", "inference", "ollama", "airunning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+# 核心依赖
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "sse-starlette>=2.0",
+    "httpx>=0.26",
+    "anyio>=4.0",
+    "typing-extensions>=4.9",
+    "huggingface-hub>=0.21",
+    "huggingface-hub[cli]>=0.21",
+    # 注：llama-cpp-python / vllm / torch 在 extras_require 中按需安装
+]
+
+[project.optional-dependencies]
+# CPU 推理（GGUF）
+llamacpp = [
+    "llama-cpp-python>=0.2.55",
+]
+# GPU 推理（HF safetensors，高吞吐）
+vllm = [
+    "vllm>=0.4.0",
+]
+# 兜底后端
+transformers = [
+    "transformers>=4.40",
+    "torch>=2.1",
+    "accelerate>=0.27",
+    "safetensors>=0.4",
+]
+# 全部
+all = [
+    "llama-cpp-python>=0.2.55",
+    "vllm>=0.4.0",
+    "transformers>=4.40",
+    "torch>=2.1",
+    "accelerate>=0.27",
+    "safetensors>=0.4",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.8",
+]
+
+[project.scripts]
+airunning-gateway = "inference_gateway.main:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict_optional = true
+ignore_missing_imports = true
